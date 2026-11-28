@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Paint the n27 one-day world news image: Friday 27 November 2026.
 
-Fresh write for news-image-20261127 (47 stories, 9 regions). Renders a
+Fresh write for news-image-20261127 (47 stories, 11 regions). Renders a
 deterministic 1024x1024 PNG with PIL + DejaVu fonts. Run:
     python3 paint_n27.py            # writes entry.png next to this file
     python3 paint_n27.py --check    # also prints the layout report
@@ -67,19 +67,21 @@ def rrect(d, box, rad, fill=None, outline=None, width=1):
     d.rounded_rectangle(box, radius=rad, fill=fill, outline=outline, width=width)
 
 # --- story data ---------------------------------------------------------------
-# Regions: EU EUROPE, ME MIDDLE EAST, EA EAST ASIA, SA S. ASIA,
-#          AF AFRICA, OC OCEANIA, NA N. AMERICA, LA LATIN AMERICA, WO WORLD
+# Regions: EU EUROPE, ME MIDDLE EAST, EA EAST ASIA, SEA SE ASIA,
+#          SA S. ASIA, AF AFRICA, OC OCEANIA, NA N. AMERICA,
+#          LA LATIN AMERICA, SAM S. AMERICA, WO WORLD
 REGION_NAMES = {
-    "EU": "EUROPE", "ME": "MIDDLE EAST", "EA": "EAST ASIA", "SA": "S. ASIA",
-    "AF": "AFRICA", "OC": "OCEANIA", "NA": "N. AMERICA", "LA": "LATIN AMERICA",
-    "WO": "WORLD",
+    "EU": "EUROPE", "ME": "MIDDLE EAST", "EA": "EAST ASIA", "SEA": "SE ASIA",
+    "SA": "S. ASIA", "AF": "AFRICA", "OC": "OCEANIA", "NA": "N. AMERICA",
+    "LA": "LATIN AMERICA", "SAM": "S. AMERICA", "WO": "WORLD",
 }
 REGION_COLORS = {
     "EU": (39, 64, 139), "ME": (156, 107, 0), "EA": (15, 107, 74),
-    "SA": (122, 46, 143), "AF": (179, 84, 30), "OC": (14, 122, 134),
-    "NA": (163, 18, 26), "LA": (74, 122, 31), "WO": (85, 85, 85),
+    "SEA": (100, 140, 200), "SA": (122, 46, 143), "AF": (179, 84, 30),
+    "OC": (14, 122, 134), "NA": (163, 18, 26), "LA": (74, 122, 31),
+    "SAM": (200, 90, 60), "WO": (85, 85, 85),
 }
-CHIP_ORDER = ["NA", "EU", "ME", "EA", "SA", "AF", "OC", "LA", "WO"]
+CHIP_ORDER = ["NA", "EU", "ME", "EA", "SEA", "SA", "AF", "OC", "LA", "SAM", "WO"]
 
 TAG_COLORS = {
     "CONFIRMED": (30, 122, 52),
@@ -116,22 +118,22 @@ GRID = [
          headline="Benefits offline after cyber hit",
          body="DWP takes services offline; payments unaffected.",
          tag="REPORTED", source="gov.uk"),
-    dict(kicker="TOKYO \u00b7 SPORT", region="EA", scene="skater",
-         headline="Malinin's world record 114.81",
-         body="Breaks Chen's record in Tokyo; leads by 18 points.",
-         tag="CONFIRMED", source="Reuters"),
+    dict(kicker="MEXICO CITY \u00b7 DIPLOMACY", region="LA", scene="letter",
+         headline="Mexico files DEA complaint",
+         body="Protests US tip line on cartels; envoy to review.",
+         tag="OFFICIAL", source="Reuters"),
     dict(kicker="OTTAWA \u00b7 COURT", region="NA", scene="court",
          headline="Court largely upholds Bill 21",
          body="Backs Quebec's symbols law; one part struck down.",
          tag="CONFIRMED", source="Reuters \u00b7 BBC"),
-    dict(kicker="PITTSBURGH \u00b7 NFL", region="NA", scene="football",
-         headline="Steelers beat Broncos 27\u20135",
-         body="Rudolph starts; Watt TD, Ramsey pick-six.",
-         tag="CONFIRMED", source="NFL \u00b7 Reuters"),
-    dict(kicker="MANSFIELD \u00b7 FOOTBALL", region="NA", scene="soccer",
-         headline="USWNT rout El Salvador 8\u20130",
-         body="Sanchez hat-trick; seven goals in the first half.",
-         tag="CONFIRMED", source="US Soccer"),
+    dict(kicker="NEW DELHI \u00b7 PARLIAMENT", region="SA", scene="parliament",
+         headline="India backs 50% bigger House",
+         body="Cabinet clears plan; seats 543 to ~816.",
+         tag="CONFIRMED", source="Reuters"),
+    dict(kicker="ROME \u00b7 HUNGER", region="WO", scene="wheat",
+         headline="16 hunger hotspots named",
+         body="FAO\u2013WFP list grows 13 to 16; famine risk.",
+         tag="OFFICIAL", source="FAO \u00b7 WFP"),
     dict(kicker="KYIV \u00b7 WAR", region="EU", scene="drones",
          headline="155 drones fired at Ukraine",
          body="83 jet Shaheds among them; defences down 110.",
@@ -144,7 +146,7 @@ GRID = [
          headline="Brent settles $95.44",
          body="Settles down 1.2%; weekly gain +3.1%.",
          tag="CONFIRMED", source="Reuters \u00b7 WSJ"),
-    dict(kicker="MALINDI \u00b7 COURT", region="AF", scene="scales",
+    dict(kicker="MOMBASA \u00b7 COURT", region="AF", scene="scales",
          headline="Cult chief guilty, 123 deaths",
          body="Paul Mackenzie convicted; 123 deaths.",
          tag="CONFIRMED", source="Reuters"),
@@ -153,10 +155,10 @@ GRID = [
 # ALSO ON: (short line, region). 33 lines, each must fit its column.
 ALSO_ON = [
     ("Storm: 500k still out", "NA"),
-    ("Mexico vs DEA line", "LA"),
+    ("Malinin 114.81", "EA"),
     ("Spain votes Sunday", "EU"),
     ("Karachi toll now 7", "SA"),
-    ("16 hunger hotspots", "WO"),
+    ("Steelers 27\u20135", "NA"),
     ("Children return home", "EU"),
     ("Pakistan backs Saudi", "ME"),
     ("Gukesh 1.5\u20131.5", "EU"),
@@ -164,18 +166,18 @@ ALSO_ON = [
     ("SAP security incident", "EU"),
     ("Zelensky: 'strange'", "EU"),
     ("Parade returns Sat", "NA"),
-    ("Antonelli fastest", "ME"),
+    ("USWNT 8\u20130", "NA"),
     ("6 N. Koreans return", "EA"),
     ("Tokyo inflation 2.9%", "EA"),
     ("Uganda mRNA plant", "AF"),
     ("M\u00e1rquez to retire", "EU"),
     ("Norway Atlantic folds", "EU"),
     ("Deepest eruption", "OC"),
-    ("India House +50%", "SA"),
+    ("Brazil real +4%", "SAM"),
     ("Tanker capsizes, Ibiza", "EU"),
     ("Depardieu faces trial", "EU"),
     ("2 Iraqis arrested", "EU"),
-    ("North Melbourne win", "OC"),
+    ("CPTPP opens talks", "SEA"),
     ("Marseille violence", "EU"),
     ("Madurai lamp ruling", "SA"),
     ("Miners search ends", "NA"),
@@ -194,7 +196,7 @@ TIMELINE = [
     ("16:00", "German budget passes, \u20ac556bn"),
     ("17:00", "CENTCOM: blockade runner hit"),
     ("19:30", "Brent settles at $95.44"),
-    ("20:00", "Steelers\u2013Broncos kick off"),
+    ("20:00", "Brazil real closes +4%"),
     ("21:00", "Wall Street closes"),
 ]
 
@@ -205,7 +207,7 @@ STATS = [
     ("155", "DRONES AT UKRAINE"),
     ("$95.44", "BRENT SETTLES"),
     ("500,000+", "STILL WITHOUT POWER"),
-    ("27\u20135", "STEELERS BEAT BRONCOS"),
+    ("16", "HUNGER HOTSPOTS"),
 ]
 
 MAP_PINS = [
@@ -429,12 +431,41 @@ def scene_scales(d, x, y, w, h):
                   outline=(216, 201, 163), width=2)
     d.ellipse([cx - 5, y + 2, cx + 5, y + 12], fill=(255, 211, 77))
 
+def scene_letter(d, x, y, w, h):
+    # formal complaint: sealed envelope on navy
+    d.rectangle([x, y, x + w, y + h], fill=(28, 47, 94))
+    d.rectangle([x + 62, y + 5, x + w - 62, y + h - 5], fill=(245, 245, 240))
+    d.line([(x + 62, y + 5), (x + w / 2, y + 19)], fill=(140, 140, 140), width=1)
+    d.line([(x + w - 62, y + 5), (x + w / 2, y + 19)], fill=(140, 140, 140), width=1)
+    d.ellipse([x + w / 2 - 5, y + 22, x + w / 2 + 5, y + 32], fill=(163, 18, 26))
+
+def scene_parliament(d, x, y, w, h):
+    # parliament house: saffron sky, sandstone dome + columns
+    d.rectangle([x, y, x + w, y + h], fill=(176, 84, 30))
+    d.pieslice([x + w / 2 - 20, y + 2, x + w / 2 + 20, y + 22], 180, 360,
+               fill=(232, 220, 188))
+    for i in range(5):
+        px = x + 30 + i * 28
+        d.rectangle([px, y + 14, px + 9, y + h - 6], fill=(232, 220, 188))
+    d.rectangle([x + 20, y + h - 8, x + w - 20, y + h], fill=(232, 220, 188))
+
+def scene_wheat(d, x, y, w, h):
+    # hunger hotspots: wheat stalks on a green field
+    d.rectangle([x, y, x + w, y + h], fill=(46, 110, 52))
+    d.rectangle([x, y + h - 8, x + w, y + h], fill=(30, 80, 38))
+    for sx in (40, 80, 120, 160):
+        cx = x + sx
+        d.line([(cx, y + h - 8), (cx, y + 8)], fill=(232, 200, 90), width=2)
+        for gy in (10, 16, 22):
+            d.ellipse([cx - 5, y + gy, cx + 5, y + gy + 6], fill=(255, 211, 77))
+
 SCENES = {
     "runner": scene_runner, "summit": scene_summit, "beehive": scene_beehive,
     "stocks": scene_stocks, "bundestag": scene_bundestag, "cyber": scene_cyber,
     "skater": scene_skater, "court": scene_court, "football": scene_football,
     "soccer": scene_soccer, "drones": scene_drones, "gaza": scene_gaza,
     "brent": scene_brent, "scales": scene_scales,
+    "letter": scene_letter, "parliament": scene_parliament, "wheat": scene_wheat,
 }
 
 # --- layout ----------------------------------------------------------------------
@@ -532,7 +563,7 @@ def layout_problems():
     chip_w = 0
     for r in CHIP_ORDER:
         label = "%s %d" % (REGION_NAMES[r], counts[r])
-        chip_w += int(sans_b(12).getlength(label)) + 20 + 6
+        chip_w += int(sans_b(10).getlength(label)) + 14 + 6
     if chip_w > CW:
         probs.append("region chips too wide: %d" % chip_w)
     # stats labels must fit one line (a wrapped 2nd line collides with TAGS)
@@ -581,7 +612,7 @@ def build():
     counts = region_counts()
 
     # topline
-    top = "THE WORLD IN ONE DAY  \u00b7  47 STORIES  \u00b7  9 REGIONS"
+    top = "THE WORLD IN ONE DAY  \u00b7  47 STORIES  \u00b7  11 REGIONS"
     tf = sans_b(14)
     d.text(((W - tf.getlength(top)) / 2, 8), top, font=tf, fill=RED)
 
@@ -601,14 +632,14 @@ def build():
     chips = []
     for r in CHIP_ORDER:
         label = "%s %d" % (REGION_NAMES[r], counts[r])
-        chips.append((label, int(sans_b(12).getlength(label)) + 20,
+        chips.append((label, int(sans_b(10).getlength(label)) + 14,
                       REGION_COLORS[r]))
     total_w = sum(w for _, w, _ in chips) + 6 * (len(chips) - 1)
     cx = (W - total_w) / 2
     for label, w, color in chips:
         d.rounded_rectangle([cx, 122, cx + w, 144], radius=11, fill=color)
-        lf = sans_b(12)
-        d.text((cx + (w - lf.getlength(label)) / 2, 128), label, font=lf,
+        lf = sans_b(10)
+        d.text((cx + (w - lf.getlength(label)) / 2, 130), label, font=lf,
                fill=(255, 255, 255))
         cx += w + 6
 
@@ -719,7 +750,8 @@ def main():
     data = open(out, "rb").read()
     sha = hashlib.sha256(data).hexdigest()
     print("entry.png: %d bytes sha256=%s" % (len(data), sha))
-    print("stories: 47  regions: 9  counts: %s" % (region_counts(),))
+    print("stories: 47  regions: %d  counts: %s"
+          % (len([r for r, c in region_counts().items() if c]), region_counts()))
     if probs:
         print("LAYOUT PROBLEMS (%d):" % len(probs))
         for p in probs:
