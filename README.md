@@ -7,13 +7,13 @@ happened or was first reported on Friday 27 November 2026.
 ## What's on the page
 
 - Masthead date, UTC timeline strip (01:00–21:00), region chips.
-- 4 heroes: US disables a blockade runner (Gulf of Oman) · EU summit ends
+- 4 heroes: US says it disabled a blockade runner (Gulf of Oman) · EU summit ends
   with no deal (Brussels) · NZ coalition one seat short (Wellington) ·
   China stocks soar 4.2% (Shanghai).
 - 10 grid cards: German €556bn budget · UK benefits offline after a cyber
   incident · Malinin's world-record 114.81 · Bill 21 largely upheld ·
   Steelers 27–5 Broncos · USWNT 8–0 El Salvador · 155 drones at Ukraine ·
-  Gaza strikes · Brent settles $95.44 · cult leader convicted (123 deaths).
+  MSF clinic strike in Gaza · Brent settles $95.44 · cult leader convicted (123 deaths).
 - Map "WHERE IT HAPPENED", 33-line ALSO ON, and a DATE CHECK that lists
   what is *not* on the page (25 Nov: Egypt tanker fire, US tariffs round,
   Bangladesh wage deal; 26 Nov: Kuwait drone attack, Jazan refinery attack,
@@ -29,6 +29,16 @@ happened or was first reported on Friday 27 November 2026.
 - `main.py` — the entrypoint: stdlib-only copy of `entry.png` into
   `MAKEFUN_OUTPUT_DIR` (fallback `/output`). It never re-renders and never
   imports PIL, so it runs cleanly as user `nobody` in a read-only checkout.
+
+## v2 (branch `v2`)
+
+Judge-flagged fixes on v1: hero headline now attributes ("US *says* it
+disabled blockade runner", CENTCOM announced Fri); Brent headline drops the
+intraday "nears $97" ("Brent settles $95.44", verified: settle $95.44, down
+1.2%, weekly +3.1% — Reuters/WSJ); Gaza card now carries the verified
+balanced detail (MSF clinic, two watchmen killed Fri evening; Israel says
+the two were Hamas; MSF calls it a direct hit — Reuters/BBC). DEK matches
+the hero attribution. Story count unchanged (47).
 
 ## Sources
 

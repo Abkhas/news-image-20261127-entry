@@ -90,7 +90,7 @@ TAG_COLORS = {
 
 HEROES = [
     dict(kicker="GULF OF OMAN \u00b7 ANNOUNCED FRI", region="ME", scene="runner",
-         headline="US disables blockade runner",
+         headline="US says it disabled blockade runner",
          body="US aircraft hit the Pacific Archer's stern off Bandar Abbas; propulsion disabled, crew safe.",
          tag="REPORTED", source="CENTCOM \u00b7 Reuters"),
     dict(kicker="BRUSSELS \u00b7 EU SUMMIT", region="EU", scene="summit",
@@ -137,11 +137,11 @@ GRID = [
          body="83 jet Shaheds among them; defences down 110.",
          tag="REPORTED", source="Reuters"),
     dict(kicker="GAZA CITY \u00b7 WAR", region="ME", scene="gaza",
-         headline="Israeli strikes kill 4 in Gaza",
-         body="Four killed Friday; 10 killed Thursday.",
-         tag="REPORTED", source="Reuters"),
+         headline="Strike kills 2 at MSF clinic",
+         body="Israel says two were Hamas; MSF: direct hit.",
+         tag="REPORTED", source="Reuters \u00b7 BBC"),
     dict(kicker="LONDON \u00b7 MARKETS", region="EU", scene="brent",
-         headline="Brent nears $97, settles $95.44",
+         headline="Brent settles $95.44",
          body="Settles down 1.2%; weekly gain +3.1%.",
          tag="CONFIRMED", source="Reuters \u00b7 WSJ"),
     dict(kicker="MALINDI \u00b7 COURT", region="AF", scene="scales",
@@ -232,7 +232,7 @@ FOOTER_SOURCES = ("Sources: Reuters \u00b7 AP \u00b7 BBC \u00b7 WSJ \u00b7 gov.u
                   "Yonhap \u00b7 Steelers.com \u00b7 AAP. All times UTC. Illustrations are drawings.")
 
 MASTHEAD = "FRIDAY 27 NOVEMBER 2026"
-DEK = "A blockade runner disabled, the EU summit ends with no deal \u2014 and China stocks soar."
+DEK = "US says it disabled a blockade runner, the EU summit ends with no deal \u2014 and China stocks soar."
 
 # --- banner scenes -------------------------------------------------------------
 def star(d, cx, cy, r, fill):
